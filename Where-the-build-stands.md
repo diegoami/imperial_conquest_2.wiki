@@ -13,7 +13,7 @@ gh issue list --label bug --state open                   # all open bugs
 
 On the web, use [task issues](https://github.com/diegoami/imperial_conquest_2/issues?q=label%3Atask), [pull requests](https://github.com/diegoami/imperial_conquest_2/pulls), [milestones](https://github.com/diegoami/imperial_conquest_2/milestones) (one per phase), and [Actions](https://github.com/diegoami/imperial_conquest_2/actions), which runs build and test on every push and PR. A release gate's progress is `gh issue list --label task --label release:<version> --state all` ([release-plan.md](release-plan.md)).
 
-##  What becomes runnable, and when
+## What becomes runnable, and when
 
 | After | What exists | Can you run it? |
 | --- | --- | --- |
