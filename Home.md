@@ -18,6 +18,7 @@ reference**: pages that change faster than the code and carry no contractual for
 - [Where the build stands](Where-the-build-stands) — how to read the board, and what becomes runnable when
 - [Open questions](Open-questions) — research-level items not yet established
 - [Practical caveats](Practical-caveats) — the sharp edges of this machine and toolchain
+- [Process incidents](Process-incidents) — the numbered incidents behind build-process.md's rules; append-only
 - [Review 2026-09-18: repository and direction](Review-2026-09-18-repository-and-direction) — a dated audit, not maintained
 
 **Try the demo** (after cloning):
