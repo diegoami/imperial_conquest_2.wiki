@@ -7,7 +7,7 @@ reference**: pages that change faster than the code and carry no contractual for
 
 | In the repository | What it is |
 | --- | --- |
-| [task-catalogue.md](https://github.com/diegoami/imperial_conquest_2/blob/main/docs/task-catalogue.md) | Every task's scope, Owns list and Definition of Done — what an implementer is graded against |
+| [task-catalogue.md](https://github.com/diegoami/imperial_conquest_2/blob/main/docs/task-catalogue.md) · [tasks/](https://github.com/diegoami/imperial_conquest_2/tree/main/docs/tasks) | The task index, and each task's own entry (`docs/tasks/T<nn>.md`): its scope, Owns list and Definition of Done — what an implementer is graded against |
 | [build-process.md](https://github.com/diegoami/imperial_conquest_2/blob/main/docs/build-process.md) | Roles, the task loop, the review gates, the prompt templates |
 | [game-design.md](https://github.com/diegoami/imperial_conquest_2/blob/main/docs/game-design.md) · [design-audit.md](https://github.com/diegoami/imperial_conquest_2/blob/main/docs/design-audit.md) | What is being built, and what the evidence actually supports |
 | [investigations/](https://github.com/diegoami/imperial_conquest_2/tree/main/docs/investigations) | This repository's own evidence write-ups, cited as provenance by the tests |
@@ -26,3 +26,5 @@ reference**: pages that change faster than the code and carry no contractual for
 ```bash
 dotnet run --project src/IC2.Cli -- --script tests/fixtures/cli/demo.txt
 ```
+
+**Play in the terminal** with `dotnet run --project src/IC2.Cli -- --scenario classical-mediterranean --seat rome`, or **in Godot, from source**: open `godot/project.godot` with Godot .NET 4.7.2 and run the project ([README](https://github.com/diegoami/imperial_conquest_2#current-state)).
