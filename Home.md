@@ -19,6 +19,7 @@ reference**: pages that change faster than the code and carry no contractual for
 - [Open questions](Open-questions) — research-level items not yet established
 - [Practical caveats](Practical-caveats) — the sharp edges of this machine and toolchain
 - [Process incidents](Process-incidents) — the numbered incidents behind build-process.md's rules; append-only
+- [Model trials](Model-trials) — what each reviewer and implementer model caught, missed or failed on, and every substitution under the review tiers; append-only
 - [Jev](Jev) — the typed-decision model behind `scripts/jev-ask.ps1`: id, endpoint, request shapes, limits, price and data terms, each with its source
 - [Review 2026-09-18: repository and direction](Review-2026-09-18-repository-and-direction) — a dated audit, not maintained
 
