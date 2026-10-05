@@ -31,3 +31,14 @@ On [PR #640](https://github.com/diegoami/imperial_conquest_2/pull/640), Sol (at 
   - GLM-5.3 also reviewed plan PR [#644](https://github.com/diegoami/imperial_conquest_2/pull/644). It caught a provenance error the main session had introduced: a global rename turned "renamed from `post-v0.4.0`" into "renamed from `post-v1.0.0`". It also confirmed #641's R8.
 - **Side incident:** GitHub returned 503s during the same hour. The review script's `gh pr comment` for #644 failed (`unexpected EOF`), yet the script printed `posted:` and exited 0. The main session recovered the review from the run's transcript export. Filed as bug [#645](https://github.com/diegoami/imperial_conquest_2/issues/645), and fixed in the review-tiers PR: a failed post now exits 5 and saves the review.
 - **Outcome:** the user's substitute policy (GLM-5.3, then DeepSeek V4 Pro, then Luna; the family rule; Opus last unless Claude implemented), and Sol limited to `low` effort (`medium` at most, never `high`) once the credit returned.
+
+## 2026-10-04/05: GLM moves to Z.AI, its 5-hour limit, and the quota rules (harness_imperial L50/L51)
+
+- **GLM on the Z.AI Coding Plan** ([PR 692](https://github.com/diegoami/imperial_conquest_2/pull/692)), after OpenCode Go's credit ran out:
+  - It reviewed T124's rework, T132's rework and three passes of plan PR 695, and caught real defects each time. On 695 that was a check that could never fail: it searched the logs for a word T131's script never prints.
+  - It then hit Z.AI's **5-hour window**: `Usage limit reached for 5 hour`, exit 1, nothing posted. Sol at low took that re-check.
+- **The quota rules** ([PR 700](https://github.com/diegoami/imperial_conquest_2/pull/700), CLAUDE.md rules 17–18, the user's instruction of 2026-10-05):
+  - Every model choice is checked against quota-tracker (`localhost:8765/avoid`), and an exhausted provider is skipped and named.
+  - `luna` is now **GPT-5.6 Luna** (`openai/gpt-5.6-luna`, effort high), on its own weekly pool. GPT-6 Luna is never the reviewer.
+  - Heavy models run light: GLM-5.3 at `low` (it has no `medium`), Sol at `low`, and DeepSeek V4 Pro at `high` (the lightest it offers).
+  - GPT-5.6 Luna's first review, of PR 700 itself, found four real stale claims. Its re-check approved.
