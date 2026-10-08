@@ -25,6 +25,8 @@ the scripts, the agent files or the briefs.
 | 2026-10-08 | Sol review of #870, 2nd re-check | sol | Couldn't read the research reports (local checkout rejected, `gh api` 404 on its own command): a whole review round spent on "could not verify" | **Guard: research checkout** | The brief now gives the exact `gh api …?ref=<commit>` commands; worked on the next pass |
 | 2026-10-08 | T113 implementer | mm-m3 | Added `MercenaryDialogModel.cs` and edited `NationsAreaMapCheck.cs`, both outside Owns | **Dependent check / new model file outside Owns** | Judged at review |
 | 2026-10-08 | Godot checks, fix #861 worktree | (main session) | Eight checks exited 0 without running: the fresh worktree had no `dotnet build` or Godot import | **Check never ran** | The completion-marker rule caught it; build and import first (now in briefs) |
+| 2026-10-08 | GLM re-check of T113 (#878) | glm | Ran `godot --headless --path godot --script Checks/MercenariesCheck.cs` three times. `--script` wants GDScript, so with a C# file Godot pops a blocking error **message box on the desktop** even under `--headless` (the user saw two), then the reviewer switched to `res://Checks/<Name>.tscn` | **Wrong Godot invocation (blocking dialog)** | Every Godot brief gives the exact command, `godot --headless --path godot res://Checks/<Name>.tscn --quit-after <n>`, and says never use `--script` |
+| 2026-10-08 | T113 implementer + rework 1 | mm-m3 | Both runs ended normally with "Outside paths touched: none", the first Godot task after the guard changes | (clean) | Recorded as the guard's first clean Godot runs on #854 |
 
 ## Patterns (count, then the open action)
 
@@ -47,5 +49,6 @@ the scripts, the agent files or the briefs.
 4. **Work lost when a run dies (T140).** **Planned:** T151 keeps a failed attempt's work and worktree.
 5. **Idle stalls (T135).** **Open:** read the next one's session before re-dispatching, and record the
    cause here.
-6. **Reports lost when a run dies after pushing (T152).** The work survived (pushed), only the hand-back
+6. **Wrong Godot invocation (GLM, T113).** `--script <file>.cs` opens a blocking error dialog on the desktop. **Action:** briefs give the exact `res://Checks/<Name>.tscn` command.
+7. **Reports lost when a run dies after pushing (T152).** The work survived (pushed), only the hand-back
    was lost. The main session reads the session and the PR instead.
