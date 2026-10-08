@@ -20,6 +20,7 @@ reference**: pages that change faster than the code and carry no contractual for
 - [Practical caveats](Practical-caveats) — the sharp edges of this machine and toolchain
 - [Process incidents](Process-incidents) — the numbered incidents behind build-process.md's rules; append-only
 - [Model trials](Model-trials) — what each reviewer and implementer model caught, missed or failed on, and every substitution under the review tiers; append-only
+- [Agent failures](Agent-failures) — every agent run that ended early, lost work or went outside its lane, its cause, and the open actions; append a row after each failed run
 - [Jev](Jev) — the typed-decision model behind `scripts/jev-ask.ps1`: id, endpoint, request shapes, limits, price and data terms, each with its source
 - [Review 2026-09-18: repository and direction](Review-2026-09-18-repository-and-direction) — a dated audit, not maintained
 

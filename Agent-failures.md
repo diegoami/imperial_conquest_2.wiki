@@ -1,0 +1,51 @@
+# Agent failures
+
+Every OpenCode or Claude agent run that ended early, lost work, or went where it should not, with
+its cause and what was done about it. **Append a row after every failed or derailed run** (the
+user's decision of 2026-10-08: "keep a history of failures and let us act on that"). Read the run
+first (CLAUDE.md rule 19: `python scripts/read-opencode-session.py <ses_…>`), then record what it
+actually did, not what it seemed to do. The patterns section below is re-read before any change to
+the scripts, the agent files or the briefs.
+
+## Runs
+
+| Date | Run | Model | What happened | Cause (class) | Done about it |
+| --- | --- | --- | --- | --- | --- |
+| 2026-10-0x | T118 implementer, attempt 1 (#637) | luna | Killed three commits in: `permission rejected: external_directory (…\AppData\Local\Temp\*)` | **Guard: TEMP** | Fell back to glm-flash by hand. TEMP root allowed 2026-10-08 (`d3544b1`) |
+| 2026-10-08 | T135 implementer | deepseek-flash, then qwen-flash | Both runs rejected reading `C:\Users\diego\projects\RE-imperial-conquest-2\docs\reports\*`; "OpenCode unavailable: same failure twice" | **Guard: research checkout** (the brief cited a report; the model went to read it locally) | **Open:** the research-mirror allow was dropped in #856 (write-capable, unanchored). Action below. |
+| 2026-10-08 | T135 implementer, round 3 | deepseek-flash | `session idle for 900 s` after committing; last message "let me read the surrounding section and update them" | **Idle: model stalled mid-edit** | The main session finished. Cause not established |
+| 2026-10-08 | T140 implementer, R2 | mm-m3 | Rejected running `C:\Users\diego\.local\bin\godot.cmd` | **Guard: Godot shim** | #856 allowed the shim; T150 allowed `~\.local\bin\*` |
+| 2026-10-08 | T140 implementer, R2 resume | mm-m3 | Rejected redirecting git output to `%TEMP%\opencode\`; the script's `git reset --hard` then **discarded the uncommitted R5 work** | **Guard: TEMP**, plus **work lost on failure** | T150 allowed `%TEMP%\opencode`; TEMP root allowed `d3544b1`; T151 (#862) keeps a failed attempt's work |
+| 2026-10-08 | T140 implementer, R2 resume 3 | mm-m3 | Rejected re-reading its brief from the main checkout's `rendered/` | **Guard: brief outside the worktree** | T150 copies the brief to the worktree's `rendered/brief.md` |
+| 2026-10-08 | T140 fallback | (Sonnet → same backend) | The exit-3 "fall back to Claude Sonnet" ran the session's own backend model, the one that had just failed | **Fallback to the same model** | T150's different-family substitute, never OpenAI |
+| 2026-10-08 | T140 implementer, R1 | mm-m3 | Edited `MapClickCheck.cs`, outside Owns, on the brief's word; the review had it reverted, and the same check failed two rounds later | **Dependent check outside Owns** | §4.4: a brief never widens Owns; amend Owns first (#855, #858) |
+| 2026-10-08 | fix #861 implementer | mm-m3 | Listed `C:\Users\diego\.local\bin\*` "to check what godot shim is available"; rejected after two commits | **Guard: Godot shim** (searching for it) | T150's bin allow (merged after this run); the main session finished the fix |
+| 2026-10-08 | T150 proof runs | mm-m2.7, luna | The proof of the TEMP allow ran against the main checkout's old agent files; a compliant model refused to touch the path at all | **Proof design** (agents load agent files from the main checkout) | Proof moved to after the merge (#865) |
+| 2026-10-08 | T152 rework 1 | mm-m3 | Wrote scratch scripts to `/tmp` with `cat > /tmp/… <<EOF` (allowed: the guard doesn't see redirects), ran one, then its `rm -f /tmp/…` was rejected and the run died after pushing; the final report was lost | **Guard: TEMP** | TEMP root allowed (`d3544b1`, the user's decision); #875 closed |
+| 2026-10-08 | Sol review of #870, 2nd re-check | sol | Couldn't read the research reports (local checkout rejected, `gh api` 404 on its own command): a whole review round spent on "could not verify" | **Guard: research checkout** | The brief now gives the exact `gh api …?ref=<commit>` commands; worked on the next pass |
+| 2026-10-08 | T113 implementer | mm-m3 | Added `MercenaryDialogModel.cs` and edited `NationsAreaMapCheck.cs`, both outside Owns | **Dependent check / new model file outside Owns** | Judged at review |
+| 2026-10-08 | Godot checks, fix #861 worktree | (main session) | Eight checks exited 0 without running: the fresh worktree had no `dotnet build` or Godot import | **Check never ran** | The completion-marker rule caught it; build and import first (now in briefs) |
+
+## Patterns (count, then the open action)
+
+1. **Guard rejections end runs: 8 of the 9 runs that died above (the ninth was an idle stall).** By path:
+   - TEMP: 3 (T118, T140, T152). **Fixed** (`d3544b1`).
+   - The Godot shim: 2. **Fixed** (T150).
+   - The research checkout: 2 runs plus a reviewer. **Open.**
+   - The main checkout's brief: 1. **Fixed** (T150).
+
+   **Lesson:** every rejection so far was a benign read or a scratch write, never a harmful one. Allow
+   what agents actually use, and keep denying only what holds credentials.
+2. **Research reports.** Briefs cite reports, and agents go to read them. **Open action:** tell every
+   implementer and reviewer brief to read a report with
+   `gh api "repos/diegoami/imperial-conquest-2-research/contents/docs/reports/<file>?ref=<commit>" --jq .content | base64 -d`
+   (no outside path), and keep pasting the excerpt the task needs (rule 15).
+3. **Dependent checks outside Owns (T140, T113).** A UI change breaks a check that another task owns,
+   and the implementer fixes it without the contract allowing it. **Action:** when an entry changes a
+   panel or screen, list the checks that read it in Owns from the start (grep `godot/Checks` for the
+   class names before dispatch).
+4. **Work lost when a run dies (T140).** **Planned:** T151 keeps a failed attempt's work and worktree.
+5. **Idle stalls (T135).** **Open:** read the next one's session before re-dispatching, and record the
+   cause here.
+6. **Reports lost when a run dies after pushing (T152).** The work survived (pushed), only the hand-back
+   was lost. The main session reads the session and the PR instead.
