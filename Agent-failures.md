@@ -46,6 +46,7 @@ the scripts, the agent files or the briefs.
 | 2026-10-10 | Re-check of PR #933, serial | mimo-pro | Exit 6, `no exit in 3600 s` during its mutation evidence (M5 of its list); worktree clean | **Limit too tight (ours)** | No fallback. Resume through #948 with a longer total limit |
 | 2026-10-10 | Fix 950, attempt 1 | sol | Stopped and reported at once: the brief told it to merge #949's branch, which the implementer agent's rules forbid | **Brief defect (main session)** | The main session does prerequisite merges itself; the brief no longer asks |
 | 2026-10-10 | Fix 950, attempt 2 | sol | Stopped and reported: the brief said #949's branch was merged and pushed, but the branch was still at main | **Setup defect (main session)**: the merge was made on the worktree's detached HEAD and the branch pushed unchanged | Merged on the branch, pushed, verified `origin/fix/950-recommend-only` before re-dispatching. Lesson: after an implementer run the worktree is detached; check out the branch before preparing it |
+| 2026-10-10 | Fix 950, attempt 3 | sol | Ended its turn with Done 1 and 3 committed and pushed, the rest deferred in an END block ("partial implementation"); external-implement -SelfTest 42/43 | **Early stop: work deferred** | Notes posted on #950 by the script (rule 22 worked); resume on the same branch next session |
 
 ## Patterns (count, then the open action)
 
