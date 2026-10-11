@@ -42,3 +42,11 @@ On [PR #640](https://github.com/diegoami/imperial_conquest_2/pull/640), Sol (at 
   - `luna` is now **GPT-5.6 Luna** (`openai/gpt-5.6-luna`, effort high), on its own weekly pool. GPT-6 Luna is never the reviewer.
   - Heavy models run light: GLM-5.3 at `low` (it has no `medium`), Sol at `low`, and DeepSeek V4 Pro at `high` (the lightest it offers).
   - GPT-5.6 Luna's first review, of PR 700 itself, found four real stale claims. Its re-check approved.
+
+## 2026-10-11: one blocker per round on T157's test exemption (PR 953, Sol)
+
+- **Reviewer:** Sol (`openai/gpt-6.1-sol`) on T157's PR [953](https://github.com/diegoami/imperial_conquest_2/pull/953), implementer Claude Sonnet 5.5.
+- **Rounds:** round 1 named one blocker (`IsSuperseded` found a decision by value with `IndexOf`, so a final duplicate could exempt itself). Round 2 named one blocker: the "destroyed twice" ambiguity guard in the turn-boundary reconstruction had no test (removing `count > 1` kept all 4,723 tests green).
+- **The class:** gaps in the turn-boundary reconstruction helper that T157 added to T156's `AiTargetTreeDecisionsAreCarriedOutTests` (army lifetimes and untested guard branches). Each fix added a new branch, which the next round found untested.
+- **The main session's sweep** found one more of the same class: an army **created** (mobilised, `RecruitMobilized` with `ArmyWasCreated`) after the boundary, alive at the round's end and never moved, is placed in the boundary state at its end position. It could block a path it was not on at the boundary, and so widen the exemption. Reasoned from the code, not run. The implementer's claim that creation events are unavailable was wrong: `RecruitMobilized` carries `ArmyId` and `ArmyWasCreated`.
+- **Contributing cause (main session):** the main session asked the implementer to close the id-reuse edge in round 2 without asking for a test of every branch it added, and that branch is what round 2 found.
