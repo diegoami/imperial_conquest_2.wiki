@@ -86,3 +86,12 @@ the scripts, the agent files or the briefs.
 6. **Wrong Godot invocation (GLM, T113).** `--script <file>.cs` opens a blocking error dialog on the desktop. **Action:** briefs give the exact `res://Checks/<Name>.tscn` command.
 7. **Reports lost when a run dies after pushing (T152).** The work survived (pushed), only the hand-back
    was lost. The main session reads the session and the PR instead.
+8. **Missing review header (Kimi For Coding, PR1162, 2026-10-16).** Session
+   `ses_eb9e54623ffeu3DBlVurZ1CYIn` returned only `Final pass done` / `approve`.
+   The harness exited 6 without posting or changing labels. Main read the full final,
+   diagnosed an output-format failure rather than a provider outage, and resumed the
+   same session at unchanged HEAD `9480100` with the required header, second-line
+   verdict, proofs, findings and limitations. The complete approving review was then
+   [posted](https://github.com/diegoami/imperial_conquest_2/pull/1162#issuecomment-6223184687).
+   No model substitution or review gate bypass. Subsequent briefs explicitly require
+   the complete review body as well as the closing two lines.
