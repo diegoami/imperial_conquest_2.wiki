@@ -55,6 +55,8 @@ the scripts, the agent files or the briefs.
 
 | 2026-10-16 | T169 implementation review, PR1130, session ses_ebe0dc7bfffeRWUoUTSG4Qipo6 | Kimi For Coding 1M, direct kimi.com | Verified exact HEAD dcbe947, full diff, all36Godot checks, tours, package and PCK font/licence inclusion; provider stopped just before final verdict. No review posted and no approval. Its solution run reported5420pass/38skips, not full-fixture coverage. | **Provider quota: five-hour limit**, exit1; explicit response, not outage | Read last session text and retained export/worktree; issue blocked with full handoff. No model substitution or fallback. Resume same session after reset, resolve/disclose fixture skips, finish verdict, then require human visual sign-off. User requested stop for day. |
 
+| 2026-10-16 | T169 PR1130 review resume, session ses_ebe0dc7bfffeRWUoUTSG4Qipo6 | Kimi For Coding 1M, direct kimi.com | First resumed report repeated stale counts and missing-ini claim despite new copied config/instructions. Corrected rerun identified38skips caused by main's smaller fixture clone, which lacked battles/. | **Stale resume evidence + wrong fixture argument** | Local ignored adapter now inlines the full current resume brief; main passed full T129-fixtures checkout. Same reviewer independently reran7370tests/0fail/0skip, retained all3nonblocking findings, final user-decision report6209259543. Human visual gate still pending; no approval inferred. |
+
 ## Patterns (count, then the open action)
 
 1. **Guard rejections end runs: 8 of the 9 runs that died above (the ninth was an idle stall).** By path:
