@@ -62,6 +62,8 @@ the scripts, the agent files or the briefs.
 
 | 2026-10-16 | [fix 888 / PR 1139](https://github.com/diegoami/imperial_conquest_2/pull/1139), session ses_ebbb82f63ffekMi6sIGmAYGeAe | Kimi For Coding 1M | Completed all gates, full tests and independent before/after reproduction, with all three nonblocking findings and closing approve; omitted the mandatory review header, so the harness exited 6 without posting or labeling. | **Output format: missing header** | Main read and retained the full session review, recorded the cause on the PR, and resumed the same session in its existing worktree solely to prepend the exact header and verdict, preserving every finding. No model substitution, test restart or implementation change. |
 
+| 2026-10-17 | [T180 preflight](https://github.com/diegoami/imperial_conquest_2/issues/1186#issuecomment-6239932203) | Native Sol medium; main brief by Codex | Author stopped before edits after proving the brief named nonexistent InitialTacticalTimeline and real map callbacks discard the returned SessionOutput carrying opening frames. Final report and clean worktree read; no work lost. | **Main preflight / invented API and missed lines-only consumer seam** | Corrected the brief; suspended T180 on [fix 1204](https://github.com/diegoami/imperial_conquest_2/issues/1204). Original timeline author implements an immutable producer handoff following existing LastBattles/LastSeatFalls, preserving command drains and reopened initial history. No UI Owns widening, gameplay workaround or model substitution. |
+
 ## Patterns (count, then the open action)
 
 1. **Guard rejections end runs: 8 of the 9 runs that died above (the ninth was an idle stall).** By path:
@@ -95,3 +97,4 @@ the scripts, the agent files or the briefs.
    [posted](https://github.com/diegoami/imperial_conquest_2/pull/1162#issuecomment-6223184687).
    No model substitution or review gate bypass. Subsequent briefs explicitly require
    the complete review body as well as the closing two lines.
+
