@@ -64,6 +64,8 @@ the scripts, the agent files or the briefs.
 
 | 2026-10-17 | [T180 preflight](https://github.com/diegoami/imperial_conquest_2/issues/1186#issuecomment-6239932203) | Native Sol medium; main brief by Codex | Author stopped before edits after proving the brief named nonexistent InitialTacticalTimeline and real map callbacks discard the returned SessionOutput carrying opening frames. Final report and clean worktree read; no work lost. | **Main preflight / invented API and missed lines-only consumer seam** | Corrected the brief; suspended T180 on [fix 1204](https://github.com/diegoami/imperial_conquest_2/issues/1204). Original timeline author implements an immutable producer handoff following existing LastBattles/LastSeatFalls, preserving command drains and reopened initial history. No UI Owns widening, gameplay workaround or model substitution. |
 
+| 2026-10-17 | T180 native author push d74015d | Sol medium | Auto-review rejected two pushes because delegated context did not establish trusted authorization to publish source to the existing public task repository. Commit and notes remained local; builds/tests continued. | **Approval context gap** | Main inspected all five source/test diffs and the exact project remote, confirmed no private saves/assets/screenshots/credentials, then retried the exact commit/ref with the actual user task authorization and project push contract. Auto-review approved; commit pushed. No bypass, new destination, scope change or lost work. |
+
 ## Patterns (count, then the open action)
 
 1. **Guard rejections end runs: 8 of the 9 runs that died above (the ninth was an idle stall).** By path:
@@ -97,4 +99,3 @@ the scripts, the agent files or the briefs.
    [posted](https://github.com/diegoami/imperial_conquest_2/pull/1162#issuecomment-6223184687).
    No model substitution or review gate bypass. Subsequent briefs explicitly require
    the complete review body as well as the closing two lines.
-
